@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lights Out: àlgebra lineal en acció</title>
+<style>
+:root{--ink:#15202b;--paper:#f7f5ef;--card:#fffdfa;--blue:#0b5fa5;--navy:#07345c;--cyan:#45c4df;--gold:#f5b942;--lime:#b9e769;--muted:#586773;--red:#d84a4a;--off:#22313d;--on:#ffd65a;--line:#d9e1e5}
+*{box-sizing:border-box}body{margin:0;background:#0b1620;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}.deck{height:100dvh;position:relative}.slide{position:absolute;inset:0;display:none;padding:5.5vh 7vw 8vh;background:var(--paper);overflow:auto}.slide.active{display:flex;flex-direction:column;animation:appear .35s ease}@keyframes appear{from{opacity:.25;transform:translateX(18px)}to{opacity:1;transform:none}}h1,h2,h3,p{margin-top:0}h1,h2{letter-spacing:-.045em}h1{font-size:clamp(2.9rem,6vw,6.4rem);line-height:.96;margin-bottom:1.3rem}h2{font-size:clamp(2rem,3.6vw,4rem);line-height:1;margin-bottom:.6rem;color:var(--navy)}h3{font-size:1.05rem;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin-bottom:.55rem}.lead{font-family:Georgia,serif;font-size:clamp(1.2rem,2vw,1.75rem);line-height:1.35;max-width:55rem}.kicker{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--blue);margin-bottom:1rem}.two{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,5vw,7rem);align-items:center;flex:1}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.2rem 1.4rem;box-shadow:0 8px 25px #0d31400b}.card p:last-child{margin-bottom:0}.bigmath{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:clamp(1.6rem,3.2vw,3.2rem);color:var(--navy);text-align:center;padding:1rem}.math{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.2em}.accent{color:var(--blue)}.gold{color:#bf7800}.callout{border-left:6px solid var(--cyan);padding:.7rem 1rem;background:#e9f9fc;border-radius:0 12px 12px 0}.steps{display:grid;gap:.65rem}.step{display:flex;gap:1rem;align-items:flex-start}.num{width:2rem;height:2rem;flex:0 0 auto;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}.cover{color:white;background:linear-gradient(120deg,#062342 0%,#075b95 55%,#20b2cb 130%);padding:7vh 8vw}.cover:after{content:"";position:absolute;width:45vw;height:45vw;right:-12vw;top:-8vw;border-radius:50%;background:radial-gradient(circle at 38% 42%,#ffe47a 0 3%,#1b506e 3.3% 8%,#ffe47a 8.4% 11%,#1b506e 11.4% 16%,#ffe47a 16.4% 20%,transparent 20.4%);opacity:.8}.cover h1{max-width:780px;position:relative;z-index:1}.cover .lead{color:#d8f6ff;position:relative;z-index:1}.team{margin-top:auto;display:flex;gap:1rem;flex-wrap:wrap;position:relative;z-index:1}.team span{border:1px solid #8dd9ea;border-radius:999px;padding:.45rem .8rem;font-size:.9rem}.cover-board{position:absolute;right:8vw;bottom:10vh;z-index:2;display:grid;grid-template-columns:repeat(5,42px);gap:9px;transform:rotate(-9deg)}.cover-board i{width:42px;height:42px;border-radius:12px;background:#0c3859;border:2px solid #64cce0}.cover-board i.on{background:#ffe66f;border-color:#fff5ae;box-shadow:0 0 22px #ffd449}.nav{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:1rem 2vw;display:flex;align-items:center;justify-content:space-between;color:#dcebf1;background:linear-gradient(transparent,#07141d 65%);pointer-events:none}.nav>*{pointer-events:auto}.nav button{width:42px;height:42px;border-radius:50%;border:1px solid #66808e;background:#102b3a;color:white;font-size:1.35rem;cursor:pointer}.nav button:hover{background:var(--blue)}.progress{height:5px;background:#47606d;flex:1;max-width:300px;margin:0 1rem;border-radius:9px;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold);width:0}.hint{font-size:.82rem;opacity:.75}.board{display:grid;grid-template-columns:repeat(3,clamp(52px,7vw,88px));gap:8px;width:max-content;margin:1rem auto}.light{aspect-ratio:1;border:none;border-radius:16px;background:var(--off);border:3px solid #445867;cursor:pointer;transition:.2s;position:relative}.light:after{content:"";position:absolute;inset:27%;border-radius:50%;background:#486070}.light.on{background:#fff0a6;border-color:#e0a000;box-shadow:0 0 25px #f6b90077}.light.on:after{background:var(--on);box-shadow:0 0 20px #ffd34c}.light:hover{transform:scale(1.05)}button.action{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:.7rem 1rem;font-weight:700;cursor:pointer;font-size:1rem}button.action.secondary{background:#e1eef5;color:var(--navy)}.game-row{display:grid;grid-template-columns:auto minmax(230px,1fr);gap:2rem;align-items:center}.status{font-size:1.12rem;line-height:1.45}.matrix{border-collapse:collapse;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin:.4rem auto}.matrix td{width:1.5rem;height:1.5rem;text-align:center}.matrix .one{color:var(--blue);font-weight:900;background:#e1f5fa;border-radius:3px}.matrix-wrap{overflow:auto;max-width:100%}.grid-demo{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center}.mini-board{display:grid;grid-template-columns:repeat(3,34px);gap:4px}.mini-board i{width:34px;height:34px;border-radius:8px;background:var(--off);display:block}.mini-board i.on{background:var(--on);box-shadow:0 0 10px #ffca2c}.mark{outline:3px solid var(--cyan);outline-offset:2px}.eqline{font-family:"Cambria Math",Cambria,serif;font-size:clamp(1.2rem,2.2vw,2.1rem);text-align:center;padding:1rem}.solvability{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:stretch}.solution{border-top:8px solid var(--lime)}.nosolution{border-top:8px solid var(--red)}code{font-family:ui-monospace,monospace;font-size:.95em;background:#eef2f3;border-radius:4px;padding:.1em .25em;white-space:pre-wrap}.code{white-space:pre-wrap;background:#102431;color:#c9e9f1;border-radius:14px;padding:1rem 1.2rem;font-size:clamp(.72rem,1.2vw,.95rem);line-height:1.55}.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1rem}.role{padding:1rem;background:#e9f5fa;border-radius:16px;border-top:5px solid var(--blue)}.sources{font-size:.8rem;color:var(--muted);margin-top:auto;padding-top:1rem}.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}.dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:.3rem}.dot.on{background:var(--on);border:1px solid #b47c00}.dot.off{background:var(--off)}.pill{display:inline-block;background:#e1f2f7;color:var(--navy);border-radius:999px;padding:.35rem .65rem;font-size:.9rem;font-weight:700;margin:.15rem}.morph{height:300px;position:relative;display:grid;place-items:center}.morph .mini-board,.morph svg{position:absolute;transition:opacity .7s,transform .7s}.morph svg{width:290px;height:290px;opacity:0;transform:scale(.75)}.morph.graph svg{opacity:1;transform:scale(1)}.morph.graph .mini-board{opacity:0;transform:scale(.75)}.matrix-cell{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:3px;font:700 14px ui-monospace,monospace}.matrix-cell.one{background:#dff4f9;color:#075b95}.matrix-cell.block{outline:2px solid #e0a000;outline-offset:-2px}.reveal{opacity:0;transform:translateY(8px);transition:.3s}.reveal.show{opacity:1;transform:none}@media(max-width:760px){.slide{padding:4vh 6vw 10vh}.two,.split,.game-row,.grid-demo{grid-template-columns:1fr;gap:1rem}.roles{grid-template-columns:repeat(2,1fr)}.cover:after{width:65vw;height:65vw;right:-28vw}.cover-board{right:5vw;bottom:10vh;grid-template-columns:repeat(5,28px);gap:6px}.cover-board i{width:28px;height:28px;border-radius:8px}.hint{display:none}.bigmath{font-size:1.65rem}.solvability{grid-template-columns:1fr}.board{grid-template-columns:repeat(3,58px)}.light{border-radius:12px}}
+</style>
+<style>
+.matrix.blocks td:nth-child(3n+1){border-left:3px solid #e0a000}.matrix.blocks tr:nth-child(3n+1) td{border-top:3px solid #e0a000}.matrix.blocks td:last-child{border-right:3px solid #e0a000}.matrix.blocks tr:last-child td{border-bottom:3px solid #e0a000}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+  <section class="slide cover active">
+    <div class="kicker" style="color:#bdf2ff">Mètodes numèrics per a l'àlgebra lineal</div>
+    <h1>Lights Out<br>àlgebra lineal<br>en acció</h1>
+    <p class="lead">Un joc de llums es transforma en un sistema lineal sobre <span class="math">𝔽₂ = ℤ₂</span>.</p>
+    <div class="cover-board" aria-hidden="true"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i></div>
+    <div class="team"><span>Horacio Lerma</span><span>Adrià Muñoz</span><span>Daniel García</span><span>Miguel Ortí</span></div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">01 · Juguem abans de modelitzar</div><div class="game-row">
+      <div class="card"><div id="introBoard" class="board" aria-label="Tauler introductori interactiu"></div><button class="action secondary" id="introReset">Reinicia</button></div>
+      <div><h2>La regla del joc cap en una pulsació</h2><p class="lead">Lights Out popularitzà Tiger Electronics el 1995. En el joc clàssic, prémer una casella canvia la seua llum i les veïnes ortogonals.</p><p class="status" id="introStatus">Fes clic en una casella i observa la creu que canvia.</p><div class="callout">Objectiu: arribar a la configuració nul·la, és a dir, amb totes les llums apagades.</div></div>
+    </div><p class="sources">Font històrica i regles: Meyer, <em>The game of Lights Out</em> (2013), cap. 1.</p>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">02 · Del tauler al graf</div><div class="two">
+      <div><h2>Una mateixa estructura, dues lectures</h2><p class="lead">Cada casella passa a ser un vèrtex. Unim dos vèrtexs quan les llums corresponents són veïnes. Afegim també el bucle de cada vèrtex, perquè prémer-lo el canvia.</p><p>Per a <span class="math">G₃=(V,E)</span>, tenim nou vèrtexs. Activa l'animació per veure com la graella es transforma en el graf.</p><button class="action" id="morphToggle">Mostra el graf</button></div>
+      <div class="card"><div class="morph" id="morphVisual"><div class="mini-board"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i></div><svg viewBox="0 0 310 310" aria-label="Graf no dirigit G3"><g stroke="#6c8796" stroke-width="4"><path d="M55 55H155H255M55 155H155H255M55 255H155H255M55 55V155V255M155 55V155V255M255 55V155V255"/></g><g fill="#fff" stroke="#0b5fa5" stroke-width="4"><circle cx="55" cy="55" r="19"/><circle cx="155" cy="55" r="19"/><circle cx="255" cy="55" r="19"/><circle cx="55" cy="155" r="19"/><circle cx="155" cy="155" r="24" fill="#ffe177"/><circle cx="255" cy="155" r="19"/><circle cx="55" cy="255" r="19"/><circle cx="155" cy="255" r="19"/><circle cx="255" cy="255" r="19"/></g><g text-anchor="middle" font-size="16" fill="#07345c" font-weight="700"><text x="55" y="61">v₁</text><text x="155" y="61">v₂</text><text x="255" y="61">v₃</text><text x="55" y="161">v₄</text><text x="155" y="161">v₅</text><text x="255" y="161">v₆</text><text x="55" y="261">v₇</text><text x="155" y="261">v₈</text><text x="255" y="261">v₉</text></g></svg></div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">03 · Un moviment en ℤ₂</div><div class="two">
+      <div><h2>Seguim l'exemple pas a pas</h2><p class="lead">Codifiquem apagada amb 0 i encesa amb 1. En <span class="math">ℤ₂</span>, canviar una llum equival a sumar 1, de manera que <span class="math">1+1=0</span>.</p><p>Comencem amb <span class="math">C<sub>s</sub>=(0,1,1,1,0,0,1,0,0)</span> i premem <span class="math">v₂</span>.</p><div style="display:flex;gap:.6rem"><button class="action secondary" id="exPrev">‹ Pas anterior</button><button class="action" id="exNext">Pas següent ›</button></div></div>
+      <div class="card"><div id="exampleBoard" class="board" aria-label="Exemple pas a pas"></div><div class="eqline" id="exampleFormula"></div><p class="status" id="exampleText"></p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">04 · Matriu, blocs i moviments</div><div class="two">
+      <div><h2>Construïm <span class="math">A₃</span> en tres capes</h2><p class="lead">Primer veiem la matriu d'adjacència completa. Després separem els blocs <span class="math">Â₃</span>, <span class="math">I₃</span> i <span class="math">O₃</span>. Finalment, sumem moviments en <span class="math">ℤ₂</span>.</p><button class="action" id="matrixNext">Avança l'animació</button><p class="status" id="matrixCaption"></p></div>
+      <div class="card matrix-wrap"><div id="matrixDemo"></div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">05 · Construcció regular</div><div class="two">
+      <div><h2>La geometria del tauler crea una matriu tridiagonal per blocs</h2><p class="lead">No cal emplenar <span class="math">n⁴</span> entrades una a una. La regularitat de la graella dona directament la forma de <span class="math">Aₙ</span>.</p><div class="steps"><div class="step"><span class="num">1</span><span><strong>Âₙ</strong> en cada bloc diagonal: connexions en la mateixa fila.</span></div><div class="step"><span class="num">2</span><span><strong>Iₙ</strong> a sobre i sota: mateixa columna en files consecutives.</span></div><div class="step"><span class="num">3</span><span><strong>Oₙ</strong> en la resta: no hi ha connexió directa.</span></div></div></div>
+      <div class="card"><h3>Graf de línia</h3><div class="bigmath">Â₃ = <span class="math">[1 1 0<br>1 1 1<br>0 1 1]</span></div><p>La diagonal principal conté 1 perquè una pulsació sempre canvia la llum premuda.</p><div class="callout">El model conserva exactament la regla del joc, incloses les vores del tauler.</div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">06 · Del joc al sistema</div><div class="two">
+      <div><h2>Totes les pulsacions caben en un vector</h2><p class="lead">Escrivim <span class="math">X=(x₁,…,xₙ²)</span>, on <span class="math">xⱼ=1</span> significa que premem el botó <span class="math">vⱼ</span>.</p><div class="bigmath">C<sub>f</sub> = C<sub>s</sub> + X A<sub>n</sub></div><p>La suma és en <span class="math">ℤ₂</span>. Com que volem <span class="math">C<sub>f</sub>=0</span>, el joc equival a resoldre:</p><div class="bigmath">X A<sub>n</sub> = C<sub>s</sub></div></div>
+      <div class="card"><h3>Interpretació</h3><p><span class="pill">Cₛ</span> quines llums estan enceses al principi</p><p><span class="pill">X</span> quins botons premem</p><p><span class="pill">Aₙ</span> quines llums altera cada botó</p><p><span class="pill">0</span> totes les llums apagades</p><div class="callout">L'ordre de les pulsacions no importa: l'addició en <span class="math">ℤ₂</span> és commutativa.</div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">07 · Prova-ho</div><div class="game-row">
+      <div class="card"><div id="game" class="board" aria-label="Tauler interactiu resoluble de Lights Out"></div><div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap"><button class="action" id="reset">Reinicia el repte</button><button class="action secondary" id="showSolution">Mostra una solució</button></div></div>
+      <div><h2>Un tauler amb solució garantida</h2><p class="lead">Hem generat aquesta configuració aplicant pulsacions a un tauler apagat. Per construcció, existeix una solució.</p><p class="status" id="gameStatus">Objectiu: apagar totes les llums.</p><p id="moveInfo" class="callout">Pulsacions: 0</p><p class="hint">Prova de trobar la combinació. Després usa «Mostra una solució» per comparar-la.</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">08 · Veure el sistema viu</div><div class="two">
+      <div><h2>El tauler interactiu també construeix <span class="math">A₃x=b</span></h2><p class="lead">Ara usem la convenció de vectors columna: <span class="math">A₃x=c</span>. És equivalent a la nostra formulació perquè <span class="math">A₃</span> és simètrica.</p><p>Prem una casella del vector <span class="math">x</span> per activar una pulsació i comprova el resultat <span class="math">A₃x</span>.</p><div id="liveEquation" class="eqline"></div><button class="action secondary" id="clearVector">Posa x = 0</button></div>
+      <div class="card"><div id="vectorButtons" style="display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem"></div><div style="margin-top:1rem"><div id="resultBoard" class="mini-board"></div></div><p id="vectorText" class="status"></p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">09 · Quan hi ha solució?</div><h2>La inversibilitat separa dos casos</h2><div class="solvability" style="flex:1;align-items:center">
+      <article class="card solution"><h3>Cas 1 · Aₙ invertible</h3><p class="lead">Cada configuració inicial té una solució única.</p><div class="bigmath">X = Cₛ Aₙ⁻¹</div><p>Podem aprofitar <span class="math">Cₛ</span>: seleccionem les files de <span class="math">Aₙ⁻¹</span> corresponents a les llums inicialment enceses i les sumem mòdul 2.</p></article>
+      <article class="card nosolution"><h3>Cas 2 · Aₙ no invertible</h3><p class="lead">Algunes configuracions poden no tindre solució, i les que en tenen poden admetre diverses solucions.</p><div class="bigmath">Aₙx = c</div><p>Gauss-Jordan en <span class="math">ℤ₂</span> detecta una fila incompatible i identifica variables lliures quan el sistema és compatible.</p></article>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">10 · Com ho resolem</div><div class="two">
+      <div><h2>Eliminació de Gauss-Jordan en <span class="math">ℤ₂</span></h2><p class="lead">Formem la matriu ampliada <span class="math">[Aₙ | c]</span> i fem operacions elementals de files, sempre mòdul 2.</p><div class="steps"><div class="step"><span class="num">1</span><span>Triem un pivot igual a 1.</span></div><div class="step"><span class="num">2</span><span>Sumem la fila pivot per anul·lar els altres 1 de la columna.</span></div><div class="step"><span class="num">3</span><span>Una fila <span class="math">[0 … 0 | 1]</span> certifica que no hi ha solució.</span></div></div></div>
+      <div class="card"><h3>Què aporta P?</h3><p>Ampliem <span class="math">(Aₙ|I)</span> i apliquem Gauss-Jordan fins a arribar a <span class="math">(A′|P)</span>.</p><div class="bigmath">P Aₙ = A′</div><p>Després, les mateixes operacions transformen el terme independent: <span class="math">c ↦ Pc</span>. Així resolem un sistema equivalent sense exigir que <span class="math">Aₙ</span> tinga inversa.</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">11 · LU i MATLAB</div><div class="two">
+      <div><h2>LU és útil en el cas invertible</h2><p class="lead">En lloc de calcular explícitament la inversa, podem factoritzar <span class="math">A=LU</span> sobre <span class="math">𝔽₂</span> i resoldre dues vegades:</p><div class="bigmath">Ly=c &nbsp;&nbsp; i &nbsp;&nbsp; Ux=y</div><p>La factorització és apropiada quan hi ha pivots i el sistema té solució única. Si la matriu és singular, passem a Gauss-Jordan per decidir compatibilitat i descriure les solucions.</p></div>
+      <div><h3>Esquema de MATLAB</h3><div class="code">% Convenció de columna: A*x = c
+A = gf(A, 1);   % cos de Galois GF(2)
+c = gf(c, 1);
+
+% Cas no singular
+[L,U,P] = lu(A);
+y = L \ (P*c);
+x = U \ y;
+
+% Cas general: eliminació pròpia mod 2
+% rref([A c]) detecta incompatibilitat</div><p style="margin-top:.8rem">Cal calcular en <span class="math">GF(2)</span>, no amb aritmètica de punt flotant ordinària. La sintaxi <code>gf</code> requereix les eines de comunicacions de MATLAB.</p></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">12 · Què hem demostrat</div><div class="two">
+      <div><h2>Un puzle es converteix en una pregunta d'àlgebra lineal</h2><div class="steps"><div class="step"><span class="num">1</span><span>Modelitzem caselles i veïnatges amb un graf.</span></div><div class="step"><span class="num">2</span><span>Codifiquem estats i pulsacions en vectors binaris.</span></div><div class="step"><span class="num">3</span><span>La matriu d'adjacència transforma pulsacions en canvis d'estat.</span></div><div class="step"><span class="num">4</span><span>La solubilitat depén del sistema lineal sobre <span class="math">ℤ₂</span>.</span></div></div></div>
+      <div class="card"><h3>Connexió amb MNAL</h3><p>El projecte aplica matrius, sistemes lineals, inverses, eliminació de Gauss-Jordan i descomposicions triangulars a un problema concret.</p><div class="callout">La part interactiva no és un afegit: cada clic visualitza exactament una columna de la matriu del model.</div></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="kicker">13 · Repartiment de l'exposició</div><h2>Quatre veus, una mateixa demostració</h2><div class="roles"><div class="role"><strong>1</strong><br>Història, regles i objectiu<br><small>diapositives 1–3</small></div><div class="role"><strong>2</strong><br>Graf i matriu per blocs<br><small>diapositives 4–5</small></div><div class="role"><strong>3</strong><br>Sistema i demostració interactiva<br><small>diapositives 6–8</small></div><div class="role"><strong>4</strong><br>Solubilitat, Gauss-Jordan, LU i tancament<br><small>diapositives 9–14</small></div></div><p class="lead" style="margin-top:2rem">Durada orientativa: 8–10 minuts, amb 1–2 minuts per a la interacció del tauler.</p><div class="card" style="margin-top:auto"><strong>Bibliografia usada</strong><br>Projecte <em>Modelització matemàtica del tauler de Lights Out</em>; R. S. Meyer, <em>The game of Lights Out</em>, 2013.</div>
+  </section>
+</main>
+<div class="nav"><button id="prev" aria-label="Diapositiva anterior">‹</button><div class="progress"><i id="bar"></i></div><span id="count">1 / 13</span><span class="hint">← → · espai · llisca</span><button id="next" aria-label="Diapositiva següent">›</button></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')], bar=document.querySelector('#bar'), count=document.querySelector('#count');let page=0;
+function go(n){page=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===page));count.textContent=`${page+1} / ${slides.length}`;bar.style.width=`${(page+1)/slides.length*100}%`;location.hash=`${page+1}`}
+document.querySelector('#next').onclick=()=>go(page+1);document.querySelector('#prev').onclick=()=>go(page-1);addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();go(page+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(page-1)}if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1)});let touchX=null;document.querySelector('#deck').addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});document.querySelector('#deck').addEventListener('touchend',e=>{if(touchX===null)return;let d=e.changedTouches[0].screenX-touchX;if(Math.abs(d)>55)go(page+(d<0?1:-1));touchX=null},{passive:true});let initial=Number(location.hash.slice(1))-1;if(initial>=0&&initial<slides.length)page=initial;go(page);
+
+// Taulers 3 × 3: la mateixa regla que modelitza A₃.
+const neighbors=i=>{let r=Math.floor(i/3),c=i%3,a=[i];if(r)a.push(i-3);if(r<2)a.push(i+3);if(c)a.push(i-1);if(c<2)a.push(i+1);return a};
+function paintBoard(node,values,onClick,marked=[]){node.innerHTML='';values.forEach((v,i)=>{let b=document.createElement('button');b.className='light '+(v?'on ':'')+(marked.includes(i)?'mark':'');b.setAttribute('aria-label',`casella ${i+1}`);if(onClick)b.onclick=()=>onClick(i);node.append(b)})}
+
+let intro=[0,1,0,1,1,0,0,1,0];const introBoard=document.querySelector('#introBoard');
+function drawIntro(){paintBoard(introBoard,intro,i=>{neighbors(i).forEach(j=>intro[j]^=1);document.querySelector('#introStatus').textContent=`Has premut v${i+1}: canvien ${neighbors(i).map(j=>`v${j+1}`).join(', ')}.`;drawIntro()})}document.querySelector('#introReset').onclick=()=>{intro=[0,1,0,1,1,0,0,1,0];document.querySelector('#introStatus').textContent='Fes clic en una casella i observa la creu que canvia.';drawIntro()};drawIntro();
+
+let graphOn=false;const morph=document.querySelector('#morphVisual'), morphButton=document.querySelector('#morphToggle');
+function drawMorph(){morph.classList.toggle('graph',graphOn);morphButton.textContent=graphOn?'Torna al tauler':'Mostra el graf'}morphButton.onclick=()=>{graphOn=!graphOn;drawMorph()};drawMorph();setInterval(()=>{graphOn=!graphOn;drawMorph()},3200);
+
+const exampleStart=[0,1,1,1,0,0,1,0,0], exampleEnd=[1,0,0,1,1,0,1,0,0];let exampleStep=0;
+function drawExample(){const board=document.querySelector('#exampleBoard'), f=document.querySelector('#exampleFormula'), t=document.querySelector('#exampleText');if(exampleStep===0){paintBoard(board,exampleStart,null);f.innerHTML='C<sub>s</sub> = (0,1,1, 1,0,0, 1,0,0)';t.textContent='Pas 0. Configuració inicial.'}else if(exampleStep===1){paintBoard(board,exampleStart,null,[1]);f.innerHTML='M<sub>2</sub> = (1,1,1, 0,1,0, 0,0,0)';t.textContent='Pas 1. Premem v₂ i marquem les quatre llums que canvien.'}else{paintBoard(board,exampleEnd,null);f.innerHTML='C<sub>f</sub> = C<sub>s</sub> + M<sub>2</sub>';t.textContent='Pas 2. Sumem mòdul 2 i obtenim la configuració final.'}}
+document.querySelector('#exPrev').onclick=()=>{exampleStep=Math.max(0,exampleStep-1);drawExample()};document.querySelector('#exNext').onclick=()=>{exampleStep=Math.min(2,exampleStep+1);drawExample()};drawExample();
+
+const A=Array.from({length:9},(_,i)=>Array.from({length:9},(_,j)=>neighbors(j).includes(i)?1:0));let matrixStage=0;
+function matrixTable(blocks=false){return `<table class="matrix ${blocks?'blocks':''}">${A.map(row=>`<tr>${row.map(v=>`<td><span class="matrix-cell ${v?'one':''}">${v}</span></td>`).join('')}</tr>`).join('')}</table>`}
+function drawMatrix(){const d=document.querySelector('#matrixDemo'), c=document.querySelector('#matrixCaption');if(matrixStage===0){d.innerHTML=`<h3>A₃ completa</h3>${matrixTable()}<p class="status">Cada columna correspon a una pulsació.</p>`;c.textContent="Fase 1. Llegim la matriu d'adjacència de 9 × 9."}else if(matrixStage===1){d.innerHTML=`<h3>A₃ separada en blocs 3 × 3</h3>${matrixTable(true)}<div class="bigmath" style="font-size:1.4rem">A₃ = [Â₃ I₃ O₃; I₃ Â₃ I₃; O₃ I₃ Â₃]</div>`;c.textContent='Fase 2. Els blocs diagonals són Â₃; els veïns verticals formen I₃; la resta és O₃.'}else{d.innerHTML=`<h3>Suma de moviments</h3><div class="bigmath" style="font-size:1.55rem">M₁ + M₉ = A₃(e₁ + e₉)</div><div class="mini-board">${[1,1,0,1,0,1,0,1,1].map(v=>`<i class="${v?'on':''}"></i>`).join('')}</div><p class="status">Cada 1 indica una llum que canvia. Si la mateixa llum apareix dues vegades, 1+1=0 en ℤ₂.</p>`;c.textContent="Fase 3. Sumem les columnes associades als botons premuts i observem l'efecte al tauler."}}
+document.querySelector('#matrixNext').onclick=()=>{matrixStage=(matrixStage+1)%3;drawMatrix()};drawMatrix();
+
+const knownSolution=[1,0,1,0,1,0,1,0,1];let state=Array(9).fill(1), moves=0;const game=document.querySelector('#game'), status=document.querySelector('#gameStatus'), moveInfo=document.querySelector('#moveInfo');
+function drawGame(){paintBoard(game,state,i=>{neighbors(i).forEach(j=>state[j]^=1);moves++;drawGame()});let lit=state.reduce((a,b)=>a+b,0);moveInfo.textContent=`Pulsacions: ${moves} · Llums enceses: ${lit}`;status.textContent=lit?'Objectiu: apagar totes les llums.':'Molt bé: has apagat totes les llums!';}
+function fresh(){state=Array(9).fill(1);moves=0;drawGame()}document.querySelector('#reset').onclick=fresh;document.querySelector('#showSolution').onclick=()=>{state=Array(9).fill(0);moves=knownSolution.reduce((a,b)=>a+b,0);drawGame();status.textContent='Una solució és prémer v₁, v₃, v₅, v₇ i v₉.'};drawGame();
+
+let x=Array(9).fill(0);const vb=document.querySelector('#vectorButtons'), rb=document.querySelector('#resultBoard');
+function drawVector(){vb.innerHTML='';x.forEach((v,i)=>{let b=document.createElement('button');b.className='action '+(v?'':'secondary');b.textContent=`x${i+1} = ${v}`;b.onclick=()=>{x[i]^=1;drawVector()};vb.append(b)});let y=A.map(row=>row.reduce((s,a,j)=>s^(a&x[j]),0));rb.innerHTML=y.map(v=>`<i class="${v?'on':''}"></i>`).join('');document.querySelector('#liveEquation').innerHTML=`A₃x = <span class="accent">(${y.join(', ')})</span>`;document.querySelector('#vectorText').textContent=`Pulsacions actives: ${x.map((v,i)=>v?`v${i+1}`:null).filter(Boolean).join(', ')||'cap'}`};document.querySelector('#clearVector').onclick=()=>{x.fill(0);drawVector()};drawVector();
+</script>
+</body></html>
