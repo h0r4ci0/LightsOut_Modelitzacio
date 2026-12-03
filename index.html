@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lights Out · Àlgebra lineal mod 2</title>
+<style>
+:root{--bg:#f4f6f9;--pn:#fff;--tx:#1b2230;--mu:#667085;--bd:#d8dde6;--on:#f5b301;--off:#e4e8ee;--ac:#2563eb;--rd:#dc2626;--gr:#16a34a;--hl:#dbeafe;--hl2:#fee2e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141b;--pn:#1a202b;--tx:#e6e9f0;--mu:#98a2b3;--bd:#2d3646;--off:#2a3342;--hl:#1e3a6e;--hl2:#6b1d1d}}
+:root[data-theme="dark"]{--bg:#10141b;--pn:#1a202b;--tx:#e6e9f0;--mu:#98a2b3;--bd:#2d3646;--off:#2a3342;--hl:#1e3a6e;--hl2:#6b1d1d}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:16px 22px;background:linear-gradient(120deg,#1e3a8a,#4f46e5 60%,#7c3aed);color:#fff;box-shadow:0 2px 10px #0003}header h1{margin:0;font-size:20px;letter-spacing:.2px}header small{color:#dbe4ff}
+main{display:grid;grid-template-columns:minmax(340px,1fr) minmax(360px,1.15fr);gap:14px;padding:14px;max-width:1500px;margin:auto}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+section{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px #1e293b14}
+h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--ac);display:flex;align-items:center;gap:8px}h2::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(var(--ac),#7c3aed)}
+button,select,input{font:inherit;color:var(--tx);background:var(--pn);border:1px solid var(--bd);border-radius:6px;padding:4px 9px}
+button{cursor:pointer;transition:all .15s;box-shadow:0 1px 2px #0001}button:hover{border-color:var(--ac);transform:translateY(-1px);box-shadow:0 3px 8px #2563eb33}button.on{background:var(--ac);color:#fff;border-color:var(--ac)}button:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}input[type=number]{width:52px}
+#board{display:grid;gap:6px;margin:6px auto;width:fit-content}
+.c{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--pn),var(--off));border:3px solid transparent;font-weight:600;position:relative;transition:background .3s,transform .15s,border-color .2s;padding:0;font-size:11px;color:var(--mu)}
+.c.l{background:radial-gradient(circle at 35% 30%,#fff3b0,var(--on) 55%,#e08a00);color:#5a3500;box-shadow:0 0 20px 4px #f5b30188}.c:active{transform:scale(.93)}
+.c.p::after{content:"";position:absolute;right:5px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.c.cc{border-color:var(--ac)}.c.pa{border-color:var(--gr);border-style:dashed}.c.pb{border-color:var(--rd);border-style:dashed}
+.gs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.gs div{text-align:center;font-size:13px;color:var(--tx);font-weight:600;background:var(--bg);border-radius:10px;padding:10px}svg text{font-size:9px;fill:var(--tx);pointer-events:none}
+.e{stroke:var(--mu);stroke-opacity:.55;stroke-width:2.5}.n{fill:var(--off);stroke:var(--mu);stroke-width:1.5}.n.l{fill:var(--on);filter:drop-shadow(0 0 4px #f5b301)}.n.p{stroke:var(--ac);stroke-width:3}.n.cc{stroke:var(--ac);stroke-width:3}.n.pa{stroke:var(--gr);stroke-width:3}.n.pb{stroke:var(--rd);stroke-width:3}
+.sc{overflow:auto;max-width:100%}table.m{border-collapse:collapse;font:11px ui-monospace,monospace;margin:6px 0}
+.m td,.m th{padding:1px 3px;text-align:center;min-width:18px;color:var(--mu);font-weight:400}.m td.one{color:var(--tx);font-weight:700}.m td.bb{border-left:2px solid var(--tx)}
+.m tr.pa td,.m tr.pa th{background:var(--hl)}.m tr.pb td,.m tr.pb th{background:var(--hl2)}.m td.cc,.m th.hc{outline:1px solid var(--ac)}
+.f{background:var(--hl);border-left:4px solid var(--ac);padding:10px 14px;margin:10px 0;border-radius:8px;font-family:Cambria,Georgia,serif;font-size:17px;text-align:center}
+.ok{color:var(--gr);font-weight:600}.er{color:var(--rd);font-weight:600}.mu{color:var(--mu)}
+#hist button{margin:2px}#hist button.cur{background:var(--ac);color:#fff}
+.pb{height:6px;background:var(--off);border-radius:3px;margin-bottom:10px;overflow:hidden}.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#7c3aed);transition:width .3s}.sm{background:#fef3c7;color:#78350f;border-radius:8px;padding:8px 12px;margin-bottom:8px}#log{max-height:260px;overflow:auto;position:relative}.lh{margin:8px 0 2px;font-weight:700;color:var(--ac);font-size:12px}.li{padding:3px 8px;border-radius:6px;cursor:pointer;font-size:13px}.li:hover{background:var(--bg)}.li.cur{background:var(--hl);font-weight:600}
+.ch{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;color:#fff;background:var(--mu)}.ch.g{background:var(--gr)}.ch.r{background:var(--rd)}.ch.b{background:var(--ac)}
+.big{font-size:30px;text-align:center;margin:10px 0;font-family:Cambria,Georgia,serif}.big small{font-size:13px;color:var(--mu)}.big .ch{font-size:22px;padding:4px 16px}
+.sm{text-align:center;font-weight:600}.badge{padding:10px;border-radius:10px;text-align:center;font-weight:700;font-size:16px;background:var(--bg);margin:6px 0}.badge.ok{background:#dcfce7;color:#166534}.badge.er{background:#fee2e2;color:#991b1b}
+.mini{display:grid;gap:3px;width:fit-content;margin:6px auto}.mini b{width:24px;height:24px;border-radius:50%;background:var(--off)}.mini b.p1{background:var(--ac)}
+.tl{display:inline-block;width:12px;height:12px;border-radius:50%;margin:3px;background:var(--off);cursor:pointer}.tl.dn.add,.tl.cur.add{background:var(--ac)}.tl.dn.swap,.tl.cur.swap{background:#f59e0b}.tl.dn.init,.tl.cur.init,.tl.dn.end,.tl.cur.end{background:var(--gr)}.tl.cur{outline:3px solid var(--tx);transform:scale(1.35)}
+.c.bad{border-color:var(--rd);box-shadow:0 0 0 3px #dc262655}.m{margin:8px auto}
+</style></head><body>
+<header><h1>Lights Out · resolució per Gauss-Jordan en ℤ₂</h1><small>Apaga totes les llums</small></header>
+<main>
+<div>
+<section><h2>Tauler</h2>
+<div class="row">Files <input id="rr" type="number" min="1" max="6" value="5" onchange="resize()"> Columnes <input id="cc" type="number" min="1" max="6" value="5" onchange="resize()">
+<button onclick="dim(0,1)">+ fila</button><button onclick="dim(0,-1)">− fila</button><button onclick="dim(1,1)">+ col.</button><button onclick="dim(1,-1)">− col.</button></div>
+<div class="row"><button id="m0" onclick="setMode(0)">✎ Editar Cₛ</button><button id="m1" onclick="setMode(1)">▶ Jugar (X)</button><button id="m2" onclick="setMode(2)">∑ Resoldre</button></div>
+<div class="row"><select id="ex" onchange="ex(this.value)"><option value="">Exemples…</option><option value="a">3×3 – exemple 9.1 dels apunts</option><option value="b">3×3 – exemple 7.2 (v1, v5, v6)</option><option value="c">5×5 – creu central</option><option value="d">5×5 – aleatori (resoluble)</option><option value="e">2×2 – matriu An</option></select>
+<button onclick="clr()">Netejar</button><button onclick="rst()">Reiniciar</button></div>
+<div id="board"></div><div id="bmsg" class="mu" style="text-align:center"></div></section>
+<section><h2>Grafs G = (V, E)</h2>
+<div class="row">Zoom <input id="z" type="range" min="40" max="140" value="60" oninput="render()"></div>
+<div class="gs" id="gs"></div></section>
+<section><h2>Historial de moviments</h2>
+<div class="row"><button id="un" onclick="undo()">↶ Desfer</button><button id="re" onclick="redo()">↷ Refer</button><span id="hs" class="mu"></span></div><div id="hist"></div></section>
+</div>
+<div>
+<section><h2>Desenvolupament matemàtic</h2>
+<div class="row"><button onclick="go(-1e9)">⏮</button><button onclick="go(-1)">◀</button><button id="pl" onclick="play()">▶ Reproduir</button><button onclick="go(1)">▶</button><button onclick="go(1e9)">⏭</button></div>
+<div id="stp"></div></section>
+<section><h2>Línia de passos <span class="mu" style="text-transform:none;letter-spacing:0">🔵 suma · 🟠 intercanvi</span></h2><div id="log"></div></section>
+<section><h2>Solució i verificació</h2><div id="sol"></div></section>
+<details style="margin:0 14px 14px;color:var(--mu)"><summary>Què és això?</summary>Cada llum és un vèrtex. Prémer un botó canvia la llum i les veïnes (mod 2). Es resol el sistema X·A = C amb Gauss-Jordan.</details>
+</div></main>
+<script>
+let R=5,K=5,S=[],X=[],mode=0,hist=[],hi=0,k=0,steps=[],sol=null,timer=null;
+const $=id=>document.getElementById(id),cp=M=>M.map(r=>r.slice()),sum=v=>v.reduce((a,b)=>a+b,0),n_=()=>R*K;
+const sub=(s,i)=>`${s}<sub>${i+1}</sub>`;
+function adj(){const n=n_(),A=Array.from({length:n},()=>Array(n).fill(0));for(let r=0;r<R;r++)for(let c=0;c<K;c++){const i=r*K+c;A[i][i]=1;if(c+1<K)A[i][i+1]=A[i+1][i]=1;if(r+1<R)A[i][i+K]=A[i+K][i]=1}return A}
+function fin(){const A=adj(),f=S.slice();X.forEach((x,j)=>{if(x)for(let i=0;i<n_();i++)if(A[j][i])f[i]^=1});return f}
+function solve(){const n=n_(),A=adj();let M=A.map((r,i)=>r.concat([S[i]]));steps=[{t:'init',M:cp(M)}];let r=0,piv=[];
+for(let c=0;c<n&&r<n;c++){let p=-1;for(let i=r;i<n;i++)if(M[i][c]){p=i;break}if(p<0)continue;
+if(p!=r){[M[p],M[r]]=[M[r],M[p]];steps.push({t:'swap',a:r,b:p,c,M:cp(M)})}
+for(let i=0;i<n;i++)if(i!=r&&M[i][c]){for(let j=0;j<=n;j++)M[i][j]^=M[r][j];steps.push({t:'add',a:r,b:i,c,M:cp(M)})}
+piv.push(c);r++}
+let ok=true;for(let i=r;i<n;i++)if(M[i][n])ok=false;
+const free=[];for(let c=0;c<n;c++)if(!piv.includes(c))free.push(c);
+const Xs=Array(n).fill(0);piv.forEach((c,i)=>Xs[c]=M[i][n]);
+const nul=free.map(f=>{const v=Array(n).fill(0);v[f]=1;piv.forEach((c,i)=>v[c]=M[i][f]);return v});
+let best=Xs;if(ok&&nul.length<=12)for(let m=1;m<1<<nul.length;m++){const v=Xs.slice();nul.forEach((u,t)=>{if(m>>t&1)for(let i=0;i<n;i++)v[i]^=u[i]});if(sum(v)<sum(best))best=v}
+steps.push({t:'end',M:cp(M)});sol={rank:r,piv,free,ok,Xs,nul,best};if(k>=steps.length)k=steps.length-1}
+function reset(full){S=full?Array(n_()).fill(0):S;X=Array(n_()).fill(0);hist=[{X:X.slice(),m:'Estat inicial'}];hi=0;k=0;stop();solve();render()}
+function resize(){R=Math.min(6,Math.max(1,+$('rr').value||1));K=Math.min(6,Math.max(1,+$('cc').value||1));$('rr').value=R;$('cc').value=K;reset(true)}
+function dim(a,d){$(a?'cc':'rr').value=+$(a?'cc':'rr').value+d;resize()}
+function clr(){S=Array(n_()).fill(0);reset()}function rst(){reset()}
+function setMode(m){mode=m;render()}
+function ex(v){const set=(r,c,s)=>{R=r;K=c;$('rr').value=r;$('cc').value=c;S=s;reset()};
+if(v=='a')set(3,3,[0,1,1,1,0,0,1,0,0]);if(v=='b')set(3,3,[1,0,0,0,1,1,0,0,0]);if(v=='e')set(2,2,[1,0,0,0]);
+if(v=='c'){const s=Array(25).fill(0);[7,11,12,13,17].forEach(i=>s[i]=1);set(5,5,s)}
+if(v=='d'){R=K=5;$('rr').value=$('cc').value=5;const A=adj(),s=Array(25).fill(0);for(let j=0;j<25;j++)if(Math.random()<.5)for(let i=0;i<25;i++)s[i]^=A[j][i];set(5,5,s)}
+$('ex').value=''}
+function cell(i){if(mode==0){S[i]^=1;reset()}else if(mode==1){X[i]^=1;hist=hist.slice(0,hi+1);hist.push({X:X.slice(),m:`${X[i]?'Prem':'Desfà'} ${sub('v',i)}`});hi++;render()}}
+function undo(){if(hi>0){hi--;X=hist[hi].X.slice();render()}}function redo(){if(hi<hist.length-1){hi++;X=hist[hi].X.slice();render()}}
+function jump(i){hi=i;X=hist[i].X.slice();render()}
+function go(d){stop();k=Math.max(0,Math.min(steps.length-1,k+d));render()}
+function stop(){if(timer){clearInterval(timer);timer=null}const b=$('pl');if(b)b.textContent='▶ Reproduir'}
+function play(){if(timer)return stop();if(k>=steps.length-1)k=0;$('pl').textContent='⏸ Pausar';timer=setInterval(()=>{if(k>=steps.length-1)return stop();k++;render();$('pl').textContent='⏸ Pausar'},700)}
+function graph(st,marks,hl){const sp=34,w=K*sp,h=R*sp;let s=`<svg viewBox="0 0 ${w} ${h}" width="${Math.round(w*$('z').value/40)}" height="${Math.round(h*$('z').value/40)}" style="display:block;margin:4px auto">`;const P=i=>[(i%K)*sp+sp/2,Math.floor(i/K)*sp+sp/2];
+for(let i=0;i<n_();i++){const[x,y]=P(i);if(i%K+1<K){const[x2,y2]=P(i+1);s+=`<line class="e" x1="${x}" y1="${y}" x2="${x2}" y2="${y2}"/>`}if(i+K<n_()){const[x2,y2]=P(i+K);s+=`<line class="e" x1="${x}" y1="${y}" x2="${x2}" y2="${y2}"/>`}}
+for(let i=0;i<n_();i++){const[x,y]=P(i);s+=`<circle class="n ${st[i]?'l':''} ${marks[i]?'p':''} ${hl[i]||''}" cx="${x}" cy="${y}" r="12" onclick="cell(${i})" style="cursor:pointer"/><text x="${x}" y="${y+3.5}" text-anchor="middle">${i+1}</text>`}return s+'</svg>'}
+function mt(M,s){const n=n_();let h='<div class=sc><table class=m><tr><th></th>';for(let j=0;j<n;j++)h+=`<th class="${s.c===j?'hc':''}">x${j+1}</th>`;h+='<th>| b</th></tr>';
+M.forEach((row,i)=>{const cl=(s.t!='init'&&s.t!='end'?(s.a===i?' pa':'')+(s.b===i?' pb':''):'');h+=`<tr class="${cl}"><th>F${i+1}</th>`;row.forEach((v,j)=>h+=`<td class="${j==n?'bb ':''}${s.t!='end'&&s.c===j?'cc ':''}${v?'one':''}">${v}</td>`);h+='</tr>'});return h+'</table></div>'}
+const vs=a=>a.map((v,i)=>v?`v${i+1}`:null).filter(Boolean).join(', ')||'∅';
+function mat(v){let s='';for(let r=0;r<R;r++)s+=v.slice(r*K,r*K+K).join(' ')+'\n';return `<pre style="margin:4px 0;font:13px ui-monospace,monospace">${s}</pre>`}
+const chip=(t,c)=>`<span class="ch ${c}">${t}</span>`;
+const br=s=>s.t=='init'?'Sistema de partida (A | C)':s.t=='swap'?`Cal un 1 de pivot: canviem F${s.a+1} per F${s.b+1}`:s.t=='add'?`Esborrem el 1 de x${s.c+1} a F${s.b+1}`:(sol.ok?`Rang ${sol.rank}/${n_()}`:'Sistema incompatible');
+const mini=v=>`<div class="mini" style="grid-template-columns:repeat(${K},24px)">${v.map(x=>`<b class="${x?'p1':''}"></b>`).join('')}</div>`;
+function render(){
+['m0','m1','m2'].forEach((id,i)=>$(id).className=mode==i?'on':'');
+const st=steps[k],f=fin(),n=n_(),hl={},end=k==steps.length-1;
+if(mode==2&&st.c!=null&&st.t!='end'){hl[st.c]='cc';hl[st.a]=(hl[st.a]||'')+' pa';if(st.b!=null)hl[st.b]=(hl[st.b]||'')+' pb'}
+const uniq=sol.ok&&!sol.nul.length;
+if(mode==1&&uniq&&sum(X))X.forEach((v,i)=>{if(v&&!sol.Xs[i])hl[i]=(hl[i]||'')+' bad'});
+$('board').style.gridTemplateColumns=`repeat(${K},56px)`;
+$('board').innerHTML=(mode==1?f:S).map((v,i)=>`<button class="c ${v?'l':''} ${mode!=0&&X[i]?'p':''} ${hl[i]||''}" onclick="cell(${i})">${i+1}</button>`).join('');
+$('bmsg').innerHTML=mode==0?'👆 Clica per encendre o apagar':mode==1?'👆 Clica per prémer · <span style="color:var(--ac)">●</span> = premut':`${chip('F pivot','g')} ${chip('F canvia','r')} ${chip('columna','b')}`;
+$('gs').innerHTML=`<div>Inici${graph(S,X,{})}</div><div>Ara${graph(f,X,hl)}</div>`;
+$('un').disabled=hi==0;$('re').disabled=hi>=hist.length-1;$('hs').textContent=`${sum(X)} premuts`;
+$('hist').innerHTML=hist.map((h,i)=>`<button class="${i==hi?'cur':''}" onclick="jump(${i})">${i}. ${h.m}</button>`).join('');
+let big=st.t=='init'?`<div class="big">X · A = C</div>`:st.t=='swap'?`<div class="big">${chip('F'+(st.a+1),'g')} ⇄ ${chip('F'+(st.b+1),'r')}</div>`:st.t=='add'?`<div class="big">${chip('F'+(st.b+1),'r')} ← ${chip('F'+(st.b+1),'r')} + ${chip('F'+(st.a+1),'g')} <small>mod 2</small></div>`:`<div class="big">${sol.ok?'<span class="ok">✔ Té solució</span>':'<span class="er">✘ Sense solució</span>'}</div>`;
+$('stp').innerHTML=`<div class="pb"><i style="width:${Math.round(k/(steps.length-1)*100)}%"></i></div><div class="mu">Pas ${k} de ${steps.length-1}</div>${big}<div class="sm">${br(st)}</div>${mt(st.M,st)}`;
+$('log').innerHTML=steps.map((s,i)=>`<i class="tl ${s.t} ${i==k?'cur':''} ${i<k?'dn':''}" title="Pas ${i}" onclick="go(${i-k})"></i>`).join('');
+let h='';
+if(!sol.ok)h=`<div class="badge er">✘ Aquest tauler no té solució</div>`;
+else if(!end)h=`<div class="badge mu">🔒 La solució apareix en acabar els passos</div>`;
+else h=`<div>Botons a prémer ${sol.nul.length?'(mínim)':''}:${mini(sol.best)}</div><button onclick="X=sol.best.slice();hist=hist.slice(0,hi+1);hist.push({X:X.slice(),m:'Solució'});hi++;mode=1;render()">Aplicar al tauler</button>`;
+h+=`<hr>`;
+if(!sum(X))h+=`<div class="badge mu">🎮 Mode «Jugar»: prem botons i comprova</div>`;
+else if(!sum(f))h+=`<div class="badge ok">✔ Correcte! Tot apagat</div>`;
+else{h+=`<div class="badge er">✘ Queden ${sum(f)} llums enceses</div>${mini(f)}`;
+if(sol.ok){const d=X.map((v,i)=>v^sol.Xs[i]);h+=`<p>${d.map((v,i)=>v?chip('v'+(i+1)+(X[i]?' sobra':' falta'),X[i]?'r':'g'):'').join(' ')}</p>`;if(sol.nul.length)h+=`<div class="mu">Hi ha diverses solucions; es compara amb una d’elles.</div>`}}
+$('sol').innerHTML=h}
+resize();
+</script></body></html>
