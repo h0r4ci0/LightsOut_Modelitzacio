@@ -94,18 +94,18 @@
 
   <section class="slide">
     <div class="kicker">11 · LU i MATLAB</div><div class="two">
-      <div><h2>LU és útil en el cas invertible</h2><p class="lead">En lloc de calcular explícitament la inversa, podem factoritzar <span class="math">A=LU</span> sobre <span class="math">𝔽₂</span> i resoldre dues vegades:</p><div class="bigmath">Ly=c &nbsp;&nbsp; i &nbsp;&nbsp; Ux=y</div><p>La factorització és apropiada quan hi ha pivots i el sistema té solució única. Si la matriu és singular, passem a Gauss-Jordan per decidir compatibilitat i descriure les solucions.</p></div>
+      <div><h2>LU no és útil en el cas invertible</h2><p class="lead">Quan <span class="math">Aₙ</span> és invertible no ens cal factoritzar <span class="math">A=LU</span> sobre <span class="math">𝔽₂</span>: sempre procedim amb Gauss-Jordan.</p><div class="bigmath">(Aₙ | I) → (I | Aₙ⁻¹)</div><p>Gauss-Jordan ens dona directament la inversa i, amb ella, la solució única <span class="math">X = Cₛ Aₙ⁻¹</span>. Si la matriu és singular, Gauss-Jordan també decideix la compatibilitat i descriu les solucions.</p></div>
       <div><h3>Esquema de MATLAB</h3><div class="code">% Convenció de columna: A*x = c
 A = gf(A, 1);   % cos de Galois GF(2)
 c = gf(c, 1);
 
-% Cas no singular
-[L,U,P] = lu(A);
-y = L \ (P*c);
-x = U \ y;
+% Cas invertible: Gauss-Jordan sobre [A | I]
+R = rref([A eye(size(A))]);
+Ainv = R(:, size(A,1)+1:end);
+x = Ainv * c;
 
-% Cas general: eliminació pròpia mod 2
-% rref([A c]) detecta incompatibilitat</div><p style="margin-top:.8rem">Cal calcular en <span class="math">GF(2)</span>, no amb aritmètica de punt flotant ordinària. La sintaxi <code>gf</code> requereix les eines de comunicacions de MATLAB.</p></div>
+% Cas general: rref([A c]) detecta incompatibilitat
+% i identifica variables lliures</div><p style="margin-top:.8rem">Cal calcular en <span class="math">GF(2)</span>, no amb aritmètica de punt flotant ordinària.</p></div>
     </div>
   </section>
 
